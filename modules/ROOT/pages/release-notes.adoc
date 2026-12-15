@@ -8,6 +8,33 @@ Release notes, installation instructions, and download archive for the Couchbase
 Scroll down to the version you want, then click the "Download" link to get the full connector distribution.
 Refer to xref:getting-started.adoc[] for detailed installation instructions.
 
+[[v4.4.18]]
+== Version 4.4.18 (2026-12-15)
+
+https://packages.couchbase.com/clients/connectors/elasticsearch/4.4.18/couchbase-elasticsearch-connector-4.4.18.zip[Download]
+
+This version fixes an issue that could lose document changes during a rebalance, and updates various dependencies to more recent versions.
+
+=== Enhancements
+
+* https://jira.issues.couchbase.com/browse/JDCP-271[JDCP-271]:
+The connector now logs `dcp.reconfigure` events at DEBUG level instead of INFO.
+
+* Upgraded these dependencies:
+** Couchbase DCP client from `0.58.0` to `0.59.0`
+** Couchbase Java client from `3.12.3` to `3.13.2`
+** Elasticsearch Java client from `8.17.3` to `8.19.26`
+** Guava from `33.5.0` to `33.8.0`
+** Jackson from `2.21.5` to `2.21.9`
+** Netty from `4.1.138` to `4.1.142`
+
+=== Bug Fixes
+
+* https://jira.issues.couchbase.com/browse/JDCP-272[JDCP-272]:
+Fixed an issue where the connector could lose document changes during a Couchbase Server rebalance when persistence polling is enabled.
+Persistence polling is enabled by default, so the issue affected every connector that did not set `persistencePollingInterval` in the `[couchbase.dcp]` section to `'0ms'`.
+The connector reported no error, and restarting it did not recover the lost changes.
+
 [[v4.4.17]]
 == Version 4.4.17 (2026-10-20)
 
